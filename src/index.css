@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Neutral dark hardware utility palette */
+    --bg-base: #09090b;
+    --bg-sidebar: #0c0c0e;
+    --bg-surface: #121215;
+    --bg-elevated: #18181c;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    /* Punctual hardware status tokens */
+    --status-connected: #22c55e;
+    --status-warning: #f59e0b;
+    --status-disconnected: #52525b;
+    --status-error: #ef4444;
+
+    /* Apple Liquid Glass dark material tokens (chrome & overlays only) */
+    --lg-glass: rgba(28, 28, 32, 0.72);
+    --lg-glass-refract: rgba(22, 22, 26, 0.48);
+    --lg-glass-text-refract: rgba(28, 28, 32, 0.78);
+    --lg-glass-thick: rgba(24, 24, 28, 0.94);
+    --lg-glass-blur: saturate(180%) blur(24px);
+    --lg-glass-rim-highlight: rgba(255, 255, 255, 0.18);
+    --lg-glass-rim-inner: rgba(255, 255, 255, 0.06);
+    --lg-glass-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.55),
+      0 1px 3px rgba(0, 0, 0, 0.42);
+    --lg-rim-1: rgba(255, 255, 255, 0.34);
+    --lg-rim-2: rgba(255, 255, 255, 0.05);
+    --lg-rim-3: rgba(255, 255, 255, 0.16);
+    --lg-sheen: 0.12;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+      "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(244, 244, 245, 0.45);
+    outline-offset: 2px;
+  }
+
+  /* Neutral scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Precision range inputs (crisp neutral thumb, no neon) */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 15px;
+    width: 15px;
+    border-radius: 9999px;
+    background: #f4f4f5;
+    border: 2px solid #09090b;
+    margin-top: -5.5px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.16),
+      0 2px 5px rgba(0, 0, 0, 0.55);
+    transition:
+      transform 0.12s ease,
+      background-color 0.12s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+    background: #ffffff;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(0.96);
+  }
+
+  select option {
+    background-color: #121215;
+    color: #f4f4f5;
+  }
+}
+
+@layer components {
+  /* ==========================================================================
+     Main viewport ambient technical surface (gives Liquid Glass subtle texture
+     and lines to refract without color noise)
+     ======================================================================== */
+  .pf-tech-grid {
+    background-color: #09090b;
+    background-image:
+      radial-gradient(
+        900px 520px at 50% -12%,
+        rgba(255, 255, 255, 0.03),
+        transparent 65%
+      ),
+      linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px
+      );
+    background-size:
+      100% 100%,
+      28px 28px,
+      28px 28px;
+    background-position:
+      0 0,
+      -1px -1px,
+      -1px -1px;
+  }
+
+  /* ==========================================================================
+     Liquid Glass — functional chrome, floating controls & overlays ONLY.
+     Layered in `@layer components` so Tailwind utilities (`fixed`, `absolute`,
+     `sticky`) always take precedence over the default `position: relative`.
+     ======================================================================== */
+  .lg-glass {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--lg-glass);
+    -webkit-backdrop-filter: var(--lg-glass-blur);
+    backdrop-filter: var(--lg-glass-blur);
+    box-shadow:
+      inset 0 0.5px 0 var(--lg-glass-rim-highlight),
+      inset 0 0 0 0.5px var(--lg-glass-rim-inner),
+      var(--lg-glass-shadow);
+  }
+
+  /* Asymmetric 135deg specular rim masked to a 1px bevel ring */
+  .lg-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      var(--lg-rim-1) 0%,
+      var(--lg-rim-2) 45%,
+      var(--lg-rim-3) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* Subtle top specular sheen below children */
+  .lg-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, var(--lg-sheen)) 0%,
+      rgba(255, 255, 255, calc(var(--lg-sheen) * 0.22)) 34%,
+      transparent 62%
+    );
+  }
+
+  /* Active SVG refraction fill adjustments */
+  .lg-glass.is-refracting {
+    background-color: var(--lg-glass-refract);
+  }
+
+  .lg-glass.lg-glass-text.is-refracting {
+    background-color: var(--lg-glass-text-refract);
+  }
+
+  /* Mirror-mode refraction layers (for non-Chromium engines with data-refract-source) */
+  .lg-refract-mirror,
+  .lg-refract-tint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .lg-refract-bend {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lg-refract-tint {
+    background-color: var(--lg-glass-refract);
+  }
+
+  .lg-glass-text > .lg-refract-tint {
+    background-color: var(--lg-glass-text-refract);
+  }
+
+  /* Opaque fallback when backdrop-filter is unsupported */
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .lg-glass {
+      background-color: var(--lg-glass-thick);
+    }
+  }
+
+  /* Accessibility: Reduce Transparency */
+  @media (prefers-reduced-transparency: reduce) {
+    .lg-glass,
+    .lg-glass.is-refracting,
+    .lg-glass.lg-glass-text.is-refracting {
+      background-color: var(--lg-glass-thick);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .lg-glass::after {
+      display: none;
+    }
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Technical beacon pulse for Wizard target highlights */
+@keyframes wizardPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-wizard-pulse {
+  animation: wizardPulse 1.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}

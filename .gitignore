@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Agent / tooling artifacts
+.agents/
+skills-lock.json
+
+# Binaries & installers (keep installer/*.bat and installer/*.ps1 tracked)
+*.exe
+*.msi
+
+# Logs & environment
+*.log
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
